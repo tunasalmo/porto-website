@@ -1,0 +1,153 @@
+:root {
+  --bone: #f2efe8;
+  --ink: #121212;
+  --stone: #6b675e;
+  --line: rgba(18, 18, 18, 0.14);
+  --signal: #ff4d1c;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(1.5rem, 4vw, 4rem);
+  --max: 1440px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- typography ---------- */
+
+.text-hero {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3.25rem, 9.2vw, 9.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.text-section {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.text-lead {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--stone);
+}
+
+.label {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---------- layout ---------- */
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.page-shell {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+.rule-b {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- controls ---------- */
+
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.no-js-fallback {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* touch: no custom cursor artifacts */
+@media (pointer: coarse) {
+  .cursor-layer {
+    display: none;
+  }
+}
+
+/* ---------- footer reveal ---------- */
+
+:root {
+  --footer-h: 66vh;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --footer-h: 70vh;
+  }
+}
+
+.page-main {
+  margin-bottom: var(--footer-h);
+}
+
+.footer-reveal {
+  height: var(--footer-h);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- custom cursor ---------- */
+
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [role='button'],
+.has-custom-cursor summary,
+.has-custom-cursor label {
+  cursor: none;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor select {
+  cursor: auto;
+}
+
