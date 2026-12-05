@@ -6,7 +6,9 @@ type Seo = {
   path?: string
 }
 
-const BASE = 'https://saddam-muhammad.vercel.app'
+const BASE = import.meta.env.VITE_SITE_URL
+  ? new URL(import.meta.env.VITE_SITE_URL).origin
+  : window.location.origin
 
 function upsertMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
