@@ -42,6 +42,34 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
                 <h3 className="mt-2 text-xl font-medium tracking-tight md:text-2xl">{item.title}</h3>
                 <p className="mt-1 text-sm text-stone">{item.org}</p>
                 <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink/80">{item.detail}</p>
+                {item.credential && (
+                  <div className="mt-4 max-w-[52ch] border-t border-line pt-4">
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
+                      <div>
+                        <dt className="label text-stone">Issued</dt>
+                        <dd className="mt-1 text-sm">{item.credential.issueDate}</dd>
+                      </div>
+                      <div>
+                        <dt className="label text-stone">Expires</dt>
+                        <dd className="mt-1 text-sm">{item.credential.expirationDate}</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="label text-stone">Credential ID</dt>
+                        <dd className="mt-1 font-mono text-sm">{item.credential.id}</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="label text-stone">Skills</dt>
+                        <dd className="mt-2 flex flex-wrap gap-2">
+                          {item.credential.skills.map((skill) => (
+                            <span key={skill} className="rounded-full border border-line px-3 py-1 text-[13px] text-ink/80">
+                              {skill}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
               </div>
             </Reveal>
           </li>

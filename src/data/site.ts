@@ -67,6 +67,12 @@ export type TimelineItem = {
   org: string
   detail: string
   kind: 'work' | 'education' | 'certificate'
+  credential?: {
+    issueDate: string
+    expirationDate: string
+    id: string
+    skills: string[]
+  }
 }
 
 export const timeline: TimelineItem[] = [
@@ -85,6 +91,26 @@ export const timeline: TimelineItem[] = [
     detail:
       'Thesis: product recommendation in an interior catalog using Sastrawi stemming, TF-IDF, and cosine similarity.',
     kind: 'education',
+  },
+  {
+    period: 'Jul 2026 — Jul 2029',
+    title: 'Certificate of Competence: Programmer (Pemrogram)',
+    org: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+    detail: 'Certificate of competence in programming.',
+    kind: 'certificate',
+    credential: {
+      issueDate: 'July 2026',
+      expirationDate: 'July 2029',
+      id: '62000 2519 0 0028396 2026',
+      skills: [
+        'Programming',
+        'Object-Oriented Programming',
+        'Database Management',
+        'Debugging',
+        'Unit Testing',
+        'Software Documentation',
+      ],
+    },
   },
   {
     period: 'Nov 2025 — Dec 2025',
